@@ -69,9 +69,13 @@ export function clearCardnetQueryFromUrl(reservationId?: string) {
   window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
 }
 
+/** Match Cardnet 3DS format: local 10-digit DO number, e.g. "8298062770". */
 function phoneFromReservation(reservation: Reservation): string {
   const fromContact = reservation.contactInfo.match(/\+?[\d\s()-]{8,}/)?.[0];
-  return (fromContact || "").replace(/\D/g, "");
+  let digits = (fromContact || "").replace(/\D/g, "");
+  if (digits.length >= 11 && digits.startsWith("1")) digits = digits.slice(1);
+  if (digits.length > 10) digits = digits.slice(-10);
+  return digits.slice(0, 10);
 }
 
 export async function startCardnetCheckout(opts: {
@@ -90,7 +94,7 @@ export async function startCardnetCheckout(opts: {
       origin,
       pageLanguage: opts.pageLanguage || "ING",
       mobilePhone: phoneFromReservation(opts.reservation),
-      email: getReservationEmail(opts.reservation) || "",
+      email: (getReservationEmail(opts.reservation) || "").trim().toLowerCase(),
       addressLine: opts.reservation.hotelPickup || opts.reservation.origin || "",
       captchaToken: opts.captchaToken,
     }),

@@ -92,9 +92,8 @@ function merchantName40(name: string): string {
   return `${owner}${"PUNTA CANA".padEnd(13, " ")}${"DN".padEnd(3, " ")}DO`;
 }
 
-function cardnetPageLanguage(language: string | undefined): "ESP" | "ING" {
-  const value = (language || "").toUpperCase();
-  if (value === "ES" || value === "ESP" || value === "SPA") return "ESP";
+/** Cardnet gateway UI language. Always English (ING) per merchant preference. */
+function cardnetPageLanguage(_language?: string): "ING" {
   return "ING";
 }
 
@@ -104,9 +103,27 @@ function cardnetIp(ip: string | undefined): string {
   return "127.0.0.1";
 }
 
-function cardnetPhone(phone: string | undefined): string {
-  const digits = (phone || "").replace(/\D/g, "").slice(0, 15);
+/**
+ * Cardnet 3DS expects local DO mobile digits only, e.g. "8298062770"
+ * (no +, spaces, dashes, or leading country code 1).
+ */
+export function cardnetPhone(phone: string | undefined): string {
+  let digits = (phone || "").replace(/\D/g, "");
+  if (digits.length >= 11 && digits.startsWith("1")) {
+    digits = digits.slice(1);
+  }
+  if (digits.length > 10) {
+    digits = digits.slice(-10);
+  }
+  digits = digits.slice(0, 10);
   return digits || "8090000000";
+}
+
+/** Cardnet 3DS email, e.g. "marianelsa442@hotmail.com". */
+export function cardnetEmail(email: string | undefined): string {
+  const cleaned = (email || "").trim().toLowerCase().slice(0, 254);
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleaned)) return cleaned;
+  return "contact@ersunnytravel.com";
 }
 
 export function sanitizeOrderId(reservationId: string): string {
@@ -168,7 +185,7 @@ export async function createCardnetSession(
   const orderId = sanitizeOrderId(input.reservationId);
   const transactionId = `${Date.now()}`.slice(-6);
   const phone = cardnetPhone(input.mobilePhone);
-  const email = (input.email || "contact@ersunnytravel.com").slice(0, 254);
+  const email = cardnetEmail(input.email);
   const line1 = (input.addressLine || "PUNTA CANA").slice(0, 50);
   const dop = usdToDop(input.amountUsd, config.usdDopRate);
   const body = {

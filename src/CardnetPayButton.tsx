@@ -26,7 +26,7 @@ export function CardnetPayButton({
   onChoose,
   busy = false,
 }: CardnetPayButtonProps) {
-  const { t, locale } = useI18n();
+  const { t } = useI18n();
   const config = useAppConfig();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -63,7 +63,7 @@ export function CardnetPayButton({
         reservation,
         amountUsd: amount!,
         captchaToken: token,
-        pageLanguage: locale === "es" ? "ESP" : "ING",
+        pageLanguage: "ING",
       });
       redirectToCardnetAuthorize(session);
     } catch (err) {

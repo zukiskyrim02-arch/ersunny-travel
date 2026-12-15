@@ -28,7 +28,7 @@ type PaymentSectionProps = {
 };
 
 export function PaymentSection({ reservation: initial }: PaymentSectionProps) {
-  const { t, locale } = useI18n();
+  const { t } = useI18n();
   const config = useAppConfig();
   const [reservation, setReservation] = useState(initial);
   const [copiedId, setCopiedId] = useState(false);
@@ -178,7 +178,7 @@ export function PaymentSection({ reservation: initial }: PaymentSectionProps) {
           reservation: current,
           amountUsd: current.price,
           captchaToken: token,
-          pageLanguage: locale === "es" ? "ESP" : "ING",
+          pageLanguage: "ING",
         });
         redirectToCardnetAuthorize(session);
         return;
