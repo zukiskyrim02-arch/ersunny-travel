@@ -1,4 +1,5 @@
 import { useMemo, useState, type FormEvent } from "react";
+import { laterDateInput, todayDateInput } from "../shared/datetime";
 import { airportLabel } from "./data";
 import { HotelCombo } from "./HotelCombo";
 import { useI18n } from "./i18n/I18nProvider";
@@ -44,6 +45,7 @@ export function QuoteForm({ onBooked }: QuoteFormProps) {
   const [error, setError] = useState("");
 
   const isRoundTrip = service === "Round trip";
+  const minDate = todayDateInput();
 
   const quoted = useMemo(() => {
     const pax = Math.max(0, adults) + Math.max(0, children);
@@ -195,7 +197,14 @@ export function QuoteForm({ onBooked }: QuoteFormProps) {
           <input
             type="date"
             value={date}
-            onChange={(e) => setDate(e.target.value)}
+            min={minDate}
+            onChange={(e) => {
+              const next = e.target.value;
+              setDate(next);
+              if (departureDate && next && departureDate < next) {
+                setDepartureDate(next);
+              }
+            }}
             required
           />
         </label>
@@ -205,7 +214,7 @@ export function QuoteForm({ onBooked }: QuoteFormProps) {
             <input
               type="date"
               value={departureDate}
-              min={date || undefined}
+              min={laterDateInput(minDate, date) || minDate}
               onChange={(e) => setDepartureDate(e.target.value)}
               required
             />

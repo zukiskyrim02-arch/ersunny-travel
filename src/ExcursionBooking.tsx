@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { todayDateInput } from "../shared/datetime";
 import { HotelCombo } from "./HotelCombo";
 import { useI18n } from "./i18n/I18nProvider";
 import { useMedia } from "./media/library";
@@ -38,6 +39,7 @@ export function ExcursionBooking({ onBooked }: ExcursionBookingProps) {
   const [contactInfo, setContactInfo] = useState("");
   const [notes, setNotes] = useState("");
   const [error, setError] = useState("");
+  const minDate = todayDateInput();
 
   useEffect(() => {
     if (!excursions.length) return;
@@ -211,6 +213,7 @@ export function ExcursionBooking({ onBooked }: ExcursionBookingProps) {
                   id="exc-date"
                   type="date"
                   required
+                  min={minDate}
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
                 />

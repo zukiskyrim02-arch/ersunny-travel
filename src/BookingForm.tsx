@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { laterDateInput, todayDateInput } from "../shared/datetime";
 import { airportLabel, type Zone } from "./data";
 import { useAppConfig } from "./store/hooks";
 import {
@@ -91,6 +92,7 @@ export function BookingForm({ onBooked }: BookingFormProps) {
   const [contactInfo, setContactInfo] = useState("");
   const [notes, setNotes] = useState("");
   const [error, setError] = useState("");
+  const minDate = todayDateInput();
 
   const origin = useMemo(() => parsePlace(originKey), [originKey]);
   const destination = useMemo(() => parsePlace(destinationKey), [destinationKey]);
@@ -362,8 +364,15 @@ export function BookingForm({ onBooked }: BookingFormProps) {
             id="date"
             type="date"
             required
+            min={minDate}
             value={date}
-            onChange={(e) => setDate(e.target.value)}
+            onChange={(e) => {
+              const next = e.target.value;
+              setDate(next);
+              if (returnDate && next && returnDate < next) {
+                setReturnDate(next);
+              }
+            }}
           />
           <p className="field-hint">We'll confirm your pickup time.</p>
         </div>
@@ -375,6 +384,7 @@ export function BookingForm({ onBooked }: BookingFormProps) {
               id="return-date"
               type="date"
               required
+              min={laterDateInput(minDate, date) || minDate}
               value={returnDate}
               onChange={(e) => setReturnDate(e.target.value)}
             />

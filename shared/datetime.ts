@@ -13,6 +13,19 @@ const MONTHS = [
   "December",
 ];
 
+/** Local calendar day as `YYYY-MM-DD` for `<input type="date" min>`. */
+export function todayDateInput(now = new Date()): string {
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+/** Later of two `YYYY-MM-DD` values (empty strings ignored). */
+export function laterDateInput(...values: Array<string | undefined>): string {
+  return values.filter((value): value is string => Boolean(value)).sort().at(-1) ?? "";
+}
+
 /** 2026-10-22 → 22 October 2026. Other text is left unchanged. */
 export function formatDisplayDate(value: string | undefined | null): string {
   const raw = String(value ?? "").trim();
