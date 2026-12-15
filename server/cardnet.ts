@@ -93,8 +93,8 @@ function merchantName40(name: string): string {
 }
 
 /** Cardnet gateway UI language. Always English (ING) per merchant preference. */
-function cardnetPageLanguage(_language?: string): "ING" {
-  return "ING";
+function cardnetPageLanguage(_language?: string): "ENG" {
+  return "ENG";
 }
 
 function cardnetIp(ip: string | undefined): string {
