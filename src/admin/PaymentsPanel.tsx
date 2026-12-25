@@ -349,7 +349,7 @@ export function PaymentsPanel({
                           {canRefund(item) ? (
                             <button
                               type="button"
-                              className="btn btn--primary admin-pay__refund-btn"
+                              className="btn btn--ghost admin-pay__refund-btn"
                               onClick={() => openRefund(item)}
                             >
                               Devolver

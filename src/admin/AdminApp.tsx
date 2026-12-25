@@ -229,7 +229,7 @@ export function AdminApp() {
               type="search"
               value={finder}
               onChange={(event) => setFinder(event.target.value)}
-              placeholder="Buscar reservas, clientes, destinos…"
+              placeholder="Buscar reservas"
               aria-label="Buscar reservas"
             />
           </form>

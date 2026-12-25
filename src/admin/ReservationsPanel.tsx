@@ -199,7 +199,7 @@ export function ReservationsPanel({
           <span className="visually-hidden">Buscar reservas</span>
           <input
             type="search"
-            placeholder="Buscar ID, nombre, email, destino…"
+            placeholder="Buscar reservas"
             value={q}
             onChange={(e) => {
               setQ(e.target.value);
@@ -307,7 +307,7 @@ export function ReservationsPanel({
                     <div className="admin-res-card__facts">
                       <div>
                         <span>Ruta</span>
-                        <strong>{route}</strong>
+                        <strong className="route-code route-code--quiet">{route}</strong>
                         {r.kind === "excursion" && (r.hotelPickup || r.origin) ? (
                           <small>Pickup {r.hotelPickup || r.origin}</small>
                         ) : null}
@@ -402,7 +402,11 @@ export function ReservationsPanel({
                         ) : null}
                         {wa ? (
                           <a
-                            className="btn btn--primary"
+                            className={
+                              (r.status ?? "pending") === "paid"
+                                ? "btn btn--ghost"
+                                : "btn btn--primary"
+                            }
                             href={`https://wa.me/${wa}?text=${encodeURIComponent(
                               buildWhatsAppReminder(r, messages),
                             )}`}

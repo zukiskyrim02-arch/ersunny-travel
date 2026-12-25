@@ -13,11 +13,11 @@ import { usePagination } from "./pagination";
 
 const STATUS_META: { id: ReservationStatus; label: string; color: string }[] = [
   { id: "pending", label: "Pendientes", color: "#f5b400" },
-  { id: "paid", label: "Pagadas", color: "#3b82f6" },
-  { id: "confirmed", label: "Confirmadas", color: "#22a06b" },
-  { id: "completed", label: "Completadas", color: "#0f766e" },
-  { id: "cancelled", label: "Canceladas", color: "#d5deea" },
-  { id: "refunded", label: "Devueltas", color: "#94a3b8" },
+  { id: "paid", label: "Pagadas", color: "#0a2342" },
+  { id: "confirmed", label: "Confirmadas", color: "#1f6b45" },
+  { id: "completed", label: "Completadas", color: "#5a6474" },
+  { id: "cancelled", label: "Canceladas", color: "#d5d1c8" },
+  { id: "refunded", label: "Devueltas", color: "#8a929e" },
 ];
 
 function money(value: number) {
@@ -161,7 +161,7 @@ export function OverviewPanel({
             label="Por confirmar"
             value={String(stats.counts.pending)}
             note={total === 0 ? "Sin reservas nuevas" : `${stats.thisWeek} esta semana`}
-            tone="down"
+            tone="neutral"
             icon="clock"
           />
           <StatCard
@@ -190,7 +190,9 @@ export function OverviewPanel({
         <article className="admin-card">
           <div className="admin-card__head">
             <h2>Reservas de la semana</h2>
-            <span>{stats.thisWeek} nuevas</span>
+            <span>
+              {stats.thisWeek} {stats.thisWeek === 1 ? "nueva" : "nuevas"}
+            </span>
           </div>
           <WeekChart series={weekSeries} />
         </article>
@@ -392,7 +394,7 @@ function StatCard({
   label: string;
   value: string;
   note: string;
-  tone: "up" | "down";
+  tone: "up" | "down" | "neutral";
   icon: "calendar" | "clock" | "card";
 }) {
   return (
@@ -410,7 +412,7 @@ function StatCard({
       </span>
       <span>{label}</span>
       <strong>{value}</strong>
-      <small className={tone === "down" ? "is-down" : "is-up"}>{note}</small>
+      <small className={tone === "down" ? "is-down" : tone === "up" ? "is-up" : undefined}>{note}</small>
     </article>
   );
 }

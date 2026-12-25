@@ -1,18 +1,19 @@
 /* ——— Ersunny Admin ——— */
 .admin,
 .admin-login {
-  --admin-bg: #f4f7fb;
-  --admin-ink: #1c2434;
-  --admin-muted: #8b97a8;
+  --admin-bg: #f6f5f1;
+  --admin-ink: #101c2e;
+  --admin-muted: #5a6474;
   --admin-card: #ffffff;
-  --admin-line: #e7edf5;
-  --admin-line-strong: #d7e0ec;
+  --admin-line: rgba(16, 28, 46, 0.1);
+  --admin-line-strong: rgba(16, 28, 46, 0.18);
   --admin-side: #ffffff;
-  --admin-accent: #3b82f6;
-  --admin-blue: #3b82f6;
-  --admin-blue-deep: #2563eb;
-  --admin-radius: 20px;
-  --admin-shadow-sm: 0 10px 30px rgba(28, 55, 90, 0.05);
+  --admin-accent: #f5c518;
+  --admin-accent-hover: #f7d04a;
+  --admin-blue: #24508a;
+  --admin-blue-deep: #0a2342;
+  --admin-radius: 12px;
+  --admin-shadow-sm: 0 1px 2px rgba(16, 28, 46, 0.05);
 }
 
 .admin {
@@ -22,7 +23,7 @@
   background: var(--admin-bg);
   color: var(--admin-ink);
   font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
-  letter-spacing: -0.011em;
+  letter-spacing: 0;
 }
 
 .admin button,
@@ -55,8 +56,8 @@
 }
 
 .admin__brand-row img {
-  background: #f3f7ff;
-  border-radius: 12px;
+  background: var(--admin-bg);
+  border-radius: 8px;
   padding: 0.22rem;
   height: 40px;
   width: 40px;
@@ -67,10 +68,10 @@
 .admin__brand {
   margin: 0;
   font-size: 1.15rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.04em;
   line-height: 1.1;
-  color: var(--admin-blue-deep);
+  color: var(--admin-ink);
 }
 
 .admin__brand-row small {
@@ -98,17 +99,18 @@
 .admin__nav-label {
   margin: 0.35rem 0 0.15rem;
   padding: 0 0.75rem;
-  color: #b0bac7;
+  color: var(--admin-muted);
   font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .admin__sidebar nav button {
   text-align: left;
-  padding: 0.72rem 0.85rem;
-  border-radius: 12px;
+  min-height: 36px;
+  padding: 8px 12px;
+  border-radius: 8px;
   color: #667085;
   background: transparent;
   border: 0;
@@ -130,7 +132,7 @@
 
 .admin__nav-title {
   font-size: 0.92rem;
-  font-weight: 650;
+  font-weight: 500;
   line-height: 1.2;
 }
 
@@ -140,9 +142,9 @@
 }
 
 .admin__sidebar nav button.is-active {
-  background: var(--admin-blue);
-  color: #fff;
-  box-shadow: 0 10px 18px rgba(59, 130, 246, 0.28);
+  background: #efece4;
+  color: var(--admin-ink);
+  box-shadow: inset 2px 0 0 var(--admin-accent);
 }
 
 .admin__sidebar-foot {
@@ -164,7 +166,7 @@
   border-radius: 12px;
   cursor: pointer;
   font-size: 0.88rem;
-  font-weight: 650;
+  font-weight: 500;
   text-decoration: none;
   transition: background 0.15s ease, color 0.15s ease;
 }
@@ -263,9 +265,9 @@
   gap: 0.65rem;
   padding: 0.3rem 0.7rem 0.3rem 0.3rem;
   background: #fff;
-  border-radius: 999px;
-  border: 1px solid #eef2f7;
-  box-shadow: var(--admin-shadow-sm);
+  border-radius: 10px;
+  border: 1px solid var(--admin-line);
+  box-shadow: none;
   cursor: pointer;
   text-align: left;
   color: inherit;
@@ -279,7 +281,7 @@
 
 .admin__user.is-open {
   border-color: #b7d0f2;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  box-shadow: 0 0 0 3px rgba(36, 80, 138, 0.12);
 }
 
 .admin__user-badge {
@@ -289,10 +291,10 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: #e8f1ff;
-  color: var(--admin-blue-deep);
+  background: var(--admin-bg);
+  color: var(--admin-ink);
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .admin__user-count {
@@ -303,10 +305,10 @@
   height: 1.15rem;
   padding: 0 0.28rem;
   border-radius: 999px;
-  background: #e11d48;
+  background: #b4524f;
   color: #fff;
   font-size: 0.62rem;
-  font-weight: 800;
+  font-weight: 600;
   font-style: normal;
   line-height: 1.15rem;
   text-align: center;
@@ -358,16 +360,16 @@
   margin: 0;
   color: #b45309;
   font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .admin__alerts-panel header strong {
   display: block;
   margin-top: 0.15rem;
   font-size: 0.95rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.02em;
 }
 
@@ -376,7 +378,7 @@
   margin: 0;
   color: var(--admin-muted);
   font-size: 0.82rem;
-  font-weight: 650;
+  font-weight: 500;
 }
 
 .admin__alerts-panel ul {
@@ -416,21 +418,21 @@
 
 .admin__alerts-panel li strong {
   font-size: 0.86rem;
-  font-weight: 780;
+  font-weight: 600;
 }
 
 .admin__alerts-panel li small {
   margin-top: 0.15rem;
   color: var(--admin-muted);
   font-size: 0.74rem;
-  font-weight: 650;
+  font-weight: 500;
 }
 
 .admin__alerts-panel li b {
   flex-shrink: 0;
   color: #b45309;
   font-size: 0.74rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .admin__alerts-more {
@@ -458,16 +460,16 @@
   margin: 0;
   color: var(--admin-muted);
   font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .admin__chrome-copy strong {
   display: block;
   margin-top: 0.1rem;
   font-size: 1.05rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.03em;
 }
 
@@ -503,7 +505,7 @@
 .admin-panel__head h1 {
   margin: 0 0 0.25rem;
   font-size: clamp(1.6rem, 1vw + 1.2rem, 2rem);
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.045em;
 }
 
@@ -534,14 +536,6 @@
   overflow: hidden;
 }
 
-.admin-stats article::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 3px;
-  background: var(--admin-blue);
-}
-
 .admin-stats span {
   color: var(--admin-muted);
   font-size: 0.78rem;
@@ -550,7 +544,7 @@
 
 .admin-stats strong {
   font-size: 1.55rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.04em;
   line-height: 1;
 }
@@ -574,7 +568,7 @@
 .admin-block h3 {
   margin: 0 0 0.85rem;
   font-size: 0.98rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.02em;
 }
 
@@ -599,14 +593,14 @@
 .admin-dl dt {
   color: var(--admin-muted);
   font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .admin-dl dd {
   margin: 0;
-  font-weight: 700;
+  font-weight: 500;
   font-size: 0.92rem;
 }
 
@@ -741,7 +735,7 @@
   display: grid;
   gap: 0.35rem;
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight: 500;
   color: #334155;
 }
 
@@ -755,7 +749,7 @@
   display: flex !important;
   align-items: center;
   gap: 0.5rem;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .admin-check input {
@@ -795,9 +789,9 @@
   background: #f8fafc;
   color: var(--admin-muted);
   font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
   white-space: nowrap;
 }
 
@@ -842,7 +836,7 @@
   color: var(--admin-ink, #0f1c2e);
   font: inherit;
   font-size: 0.9rem;
-  font-weight: 650;
+  font-weight: 500;
 }
 
 .admin-res__toolbar input:focus,
@@ -850,7 +844,7 @@
   outline: none;
   border-color: #9ec0ea;
   background: #fff;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  box-shadow: 0 0 0 3px rgba(36, 80, 138, 0.12);
 }
 
 .admin-res-list {
@@ -884,7 +878,7 @@
 
 .admin-res-card__id > strong {
   font-size: 1.05rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.03em;
 }
 
@@ -904,15 +898,15 @@
 
 .admin-res-card__price b {
   font-size: 1.15rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.03em;
-  color: #134070;
+  color: var(--admin-ink);
 }
 
 .admin-res-card__price small {
   color: var(--admin-muted);
   font-size: 0.78rem;
-  font-weight: 650;
+  font-weight: 500;
 }
 
 .admin-res-card__body {
@@ -947,29 +941,36 @@
   min-width: 0;
   padding: 0.7rem 0.75rem;
   border-radius: 14px;
-  background: #f5f8fc;
-  border: 1px solid #e7eef7;
+  background: var(--admin-bg);
+  border: 1px solid var(--admin-line);
 }
 
 .admin-res-card__facts span {
   color: var(--admin-muted);
   font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .admin-res-card__facts strong {
   font-size: 0.86rem;
-  font-weight: 750;
+  font-weight: 600;
   line-height: 1.35;
   overflow-wrap: anywhere;
+}
+
+.admin-res-card__facts .route-code {
+  justify-self: start;
+  max-width: 100%;
+  white-space: normal;
+  font-weight: 500;
 }
 
 .admin-res-card__facts small {
   color: var(--admin-muted);
   font-size: 0.76rem;
-  font-weight: 650;
+  font-weight: 500;
   line-height: 1.35;
 }
 
@@ -993,9 +994,9 @@
   display: grid;
   gap: 0.3rem;
   font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--admin-muted);
   min-width: 0;
 }
@@ -1011,7 +1012,7 @@
   color: var(--admin-ink, #0f1c2e);
   font: inherit;
   font-size: 0.88rem;
-  font-weight: 650;
+  font-weight: 500;
   text-transform: none;
   letter-spacing: normal;
 }
@@ -1033,14 +1034,14 @@
   margin: 0;
   color: #117a45;
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .admin-res-card__pickup-wait {
   margin: 0;
   color: #b45309;
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .admin-pill--pickup {
@@ -1059,7 +1060,7 @@
   border-top: 1px dashed var(--admin-line);
   color: var(--admin-muted);
   font-size: 0.82rem;
-  font-weight: 650;
+  font-weight: 500;
 }
 
 .admin-pager div {
@@ -1072,10 +1073,10 @@
   border: 1px solid var(--admin-line);
   background: #fff;
   color: var(--admin-ink, #0f1c2e);
-  border-radius: 999px;
-  padding: 0.4rem 0.85rem;
+  border-radius: 8px;
+  padding: 8px 12px;
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 500;
   cursor: pointer;
 }
 
@@ -1114,10 +1115,10 @@
 .admin-pill {
   display: inline-flex;
   align-items: center;
-  border-radius: 999px;
-  padding: 0.22rem 0.6rem;
+  border-radius: 6px;
+  padding: 2px 8px;
   font-size: 0.7rem;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.02em;
   background: #e8eef5;
   color: #35506c;
@@ -1132,8 +1133,8 @@
   color: #0f6b3d;
 }
 .admin-pill--confirmed {
-  background: #d6e8ff;
-  color: #1250a0;
+  background: #eef1f4;
+  color: #0a2342;
 }
 .admin-pill--completed {
   background: #ccfbf1;
@@ -1144,8 +1145,8 @@
   color: #9b1c1c;
 }
 .admin-pill--kind {
-  background: #ece7ff;
-  color: #4b3a9b;
+  background: var(--admin-bg);
+  color: var(--admin-muted);
 }
 .admin-pill--ok {
   background: #dff7ea;
@@ -1159,7 +1160,7 @@
 .admin-editor h2 {
   margin: 0;
   font-size: 1.05rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .admin-editor__actions {
@@ -1172,7 +1173,7 @@
   border: 0;
   background: transparent;
   color: #b42318;
-  font-weight: 700;
+  font-weight: 500;
   cursor: pointer;
   padding: 0.35rem 0;
   text-align: left;
@@ -1180,7 +1181,7 @@
 
 .admin-ok {
   color: #0f8a4b;
-  font-weight: 700;
+  font-weight: 500;
   margin: 0;
   font-size: 0.85rem;
 }
@@ -1200,7 +1201,7 @@
   padding: 0;
   text-align: left;
   font-size: 0.86rem;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .admin .btn,
@@ -1210,27 +1211,33 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
-  min-height: 42px;
-  padding: 0.55rem 1.05rem;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 16px;
   border: 0;
-  border-radius: 12px;
-  background: var(--admin-blue, #3b82f6);
-  color: #fff;
-  font-weight: 700;
+  border-radius: 10px;
+  background: var(--admin-accent);
+  color: var(--admin-ink);
+  font-weight: 500;
   font-size: 0.88rem;
   cursor: pointer;
-  box-shadow: 0 8px 16px rgba(59, 130, 246, 0.22);
-  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+  box-shadow: none;
+  transition: background-color 0.15s ease, transform 0.15s ease;
 }
 
 .admin .btn:hover,
 .admin .btn--primary:hover,
 .admin-login .btn:hover,
 .admin-login .btn--primary:hover {
-  filter: brightness(1.05);
-  transform: translateY(-1px);
-  color: #fff;
+  background: var(--admin-accent-hover);
+  color: var(--admin-ink);
+}
+
+.admin .btn:active,
+.admin .btn--primary:active,
+.admin-login .btn:active,
+.admin-login .btn--primary:active {
+  transform: scale(0.98);
 }
 
 .admin .btn--full,
@@ -1243,11 +1250,11 @@
   border: 1px solid var(--admin-line-strong, #cbd5e1);
   background: #fff !important;
   color: var(--admin-ink, #0c1f35) !important;
-  border-radius: 999px;
-  min-height: 42px;
-  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  min-height: 40px;
+  padding: 8px 16px;
   cursor: pointer;
-  font-weight: 700;
+  font-weight: 500;
   box-shadow: none;
 }
 
@@ -1264,22 +1271,19 @@
   display: grid;
   place-items: center;
   padding: 1.5rem;
-  background:
-    radial-gradient(circle at 80% 0%, rgba(59, 130, 246, 0.16), transparent 36%),
-    var(--admin-bg);
+  background: var(--admin-bg);
   font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
 }
 
 .admin-login__card {
   width: min(420px, 100%);
-  background: rgba(255, 255, 255, 0.97);
-  border-radius: 22px;
-  padding: 1.65rem 1.55rem 1.4rem;
+  background: #fff;
+  border: 1px solid var(--admin-line);
+  border-radius: 16px;
+  padding: 24px;
   display: grid;
-  gap: 0.8rem;
-  box-shadow:
-    0 30px 70px rgba(0, 0, 0, 0.28),
-    0 0 0 1px rgba(255, 255, 255, 0.35);
+  gap: 12px;
+  box-shadow: var(--admin-shadow-sm);
 }
 
 .admin-login__card img {
@@ -1292,7 +1296,7 @@
 .admin-login__card h1 {
   margin: 0;
   font-size: 1.4rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.04em;
   color: var(--admin-ink);
 }
@@ -1311,15 +1315,15 @@
 }
 
 .admin-login__card label {
-  font-weight: 700;
+  font-weight: 500;
   font-size: 0.84rem;
   color: #334155;
 }
 
 .admin-login__card a {
-  color: var(--admin-blue);
+  color: var(--admin-ink);
   font-size: 0.88rem;
-  font-weight: 700;
+  font-weight: 500;
   text-decoration: none;
 }
 
@@ -1418,7 +1422,7 @@
 .admin-login__code {
   letter-spacing: 0.28em;
   font-size: 1.35rem;
-  font-weight: 800;
+  font-weight: 600;
   text-align: center;
 }
 
@@ -1440,7 +1444,7 @@
 .admin-upload {
   display: grid;
   gap: 0.4rem;
-  font-weight: 700;
+  font-weight: 500;
   min-width: 0;
   overflow: hidden;
 }
@@ -1524,7 +1528,7 @@
   gap: 0.3rem;
   margin-top: 0.45rem;
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 @media (max-width: 640px) {
@@ -1549,7 +1553,7 @@
 
 .admin-rate-sub {
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--admin-muted);
 }
 
@@ -1558,10 +1562,10 @@
   gap: 0.2rem;
   margin-bottom: 0.45rem;
   font-size: 0.68rem;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--admin-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  text-transform: none;
+  letter-spacing: 0;
 }
 
 .admin-rate-field input {
@@ -1586,7 +1590,7 @@
   display: grid;
   gap: 0.35rem;
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .admin-hotel-list {
@@ -1621,8 +1625,7 @@
   padding: 1rem 1.1rem;
   border: 1px solid var(--admin-line);
   border-radius: var(--admin-radius);
-  background:
-    linear-gradient(135deg, #f5f9ff 0%, #ffffff 55%, #f8fbff 100%);
+  background: var(--admin-card);
   box-shadow: var(--admin-shadow-sm);
 }
 
@@ -1637,9 +1640,9 @@
   display: grid;
   gap: 0.3rem;
   font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--admin-muted);
 }
 
@@ -1654,7 +1657,7 @@
   color: var(--admin-ink, #0f1c2e);
   font: inherit;
   font-size: 0.92rem;
-  font-weight: 650;
+  font-weight: 500;
 }
 
 .admin-hotels__tabs {
@@ -1679,7 +1682,7 @@
 
 .admin-hotels__tab strong {
   font-size: 0.86rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .admin-hotels__tab span {
@@ -1693,18 +1696,18 @@
   background: #eef3f9;
   color: var(--admin-muted);
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .admin-hotels__tab.is-active {
   border-color: #b7d0f2;
   background: #edf4ff;
-  color: #134070;
+  color: var(--admin-ink);
 }
 
 .admin-hotels__tab.is-active span {
   background: #d7e8ff;
-  color: #134070;
+  color: var(--admin-ink);
 }
 
 .admin-hotels__panel {
@@ -1727,7 +1730,7 @@
 .admin-hotels__toolbar h2 {
   margin: 0 0 0.2rem;
   font-size: 1.05rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.02em;
 }
 
@@ -1817,7 +1820,7 @@
 .admin-card__head h2 {
   margin: 0;
   font-size: 1.02rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.03em;
 }
 
@@ -1825,7 +1828,7 @@
 .admin-card__head strong {
   color: var(--admin-muted);
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .admin-dash {
@@ -1862,8 +1865,8 @@
   border-radius: 14px;
   display: grid;
   place-items: center;
-  background: #e8f1ff;
-  color: var(--admin-blue-deep);
+  background: var(--admin-bg);
+  color: var(--admin-muted);
   margin-bottom: 0.35rem;
 }
 
@@ -1880,7 +1883,7 @@
 .admin-stat > span {
   color: var(--admin-muted);
   font-size: 0.82rem;
-  font-weight: 650;
+  font-weight: 500;
 }
 
 .admin-stat strong {
@@ -1891,15 +1894,15 @@
 
 .admin-stat small {
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .admin-stat small.is-up {
-  color: #12b76a;
+  color: #1f6b45;
 }
 
 .admin-stat small.is-down {
-  color: #f04438;
+  color: #b4524f;
 }
 
 .admin-dash__mid,
@@ -1923,12 +1926,12 @@
 }
 
 .admin-chart__area {
-  fill: rgba(59, 130, 246, 0.12);
+  fill: rgba(245, 197, 24, 0.12);
 }
 
 .admin-chart__line {
   fill: none;
-  stroke: #3b82f6;
+  stroke: #0a2342;
   stroke-width: 3;
   stroke-linejoin: round;
   stroke-linecap: round;
@@ -1936,18 +1939,18 @@
 
 .admin-chart__dot {
   fill: #fff;
-  stroke: #3b82f6;
+  stroke: #0a2342;
   stroke-width: 2;
 }
 
 .admin-chart__tag rect {
-  fill: #3b82f6;
+  fill: #0a2342;
 }
 
 .admin-chart__tag text {
   fill: #fff;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .admin-chart__labels {
@@ -1955,7 +1958,7 @@
   grid-template-columns: repeat(7, 1fr);
   color: var(--admin-muted);
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 500;
   text-align: center;
   text-transform: capitalize;
 }
@@ -1986,13 +1989,13 @@
 .admin-donut__value {
   fill: var(--admin-ink);
   font-size: 22px;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .admin-donut__label {
   fill: var(--admin-muted);
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .admin-donut ul {
@@ -2028,7 +2031,7 @@
 }
 
 .admin-meter span:nth-child(1) {
-  background: #3b82f6;
+  background: #0a2342;
 }
 
 .admin-meter span:nth-child(2) {
@@ -2047,7 +2050,7 @@
   gap: 0.45rem;
   color: #475467;
   font-size: 0.84rem;
-  font-weight: 650;
+  font-weight: 500;
 }
 
 .admin-meter__legend i {
@@ -2059,7 +2062,7 @@
 }
 
 .admin-meter__legend .is-done {
-  background: #3b82f6;
+  background: #0a2342;
 }
 
 .admin-meter__legend .is-wait {
@@ -2096,7 +2099,7 @@
 .admin-cal__dow {
   color: var(--admin-muted);
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 500;
   padding-bottom: 0.35rem;
 }
 
@@ -2111,7 +2114,7 @@
   background: transparent;
   font: inherit;
   font-size: 0.82rem;
-  font-weight: 650;
+  font-weight: 500;
   color: #344054;
   position: relative;
   padding: 0;
@@ -2123,28 +2126,28 @@ button.admin-cal__day {
 }
 
 button.admin-cal__day:hover {
-  background: #e8f1ff;
-  color: #1d4f91;
+  background: var(--admin-bg);
+  color: var(--admin-ink);
 }
 
 button.admin-cal__day:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+  box-shadow: 0 0 0 3px rgba(36, 80, 138, 0.2);
 }
 
 .admin-cal__day.is-today {
-  background: var(--admin-blue);
-  color: #fff;
+  background: var(--admin-accent);
+  color: var(--admin-ink);
 }
 
 button.admin-cal__day.is-today:hover {
-  background: #2563eb;
-  color: #fff;
+  background: var(--admin-accent-hover);
+  color: var(--admin-ink);
 }
 
 .admin-cal__day.has-event {
   color: #0f766e;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .admin-cal__day.has-event::after {
@@ -2163,11 +2166,11 @@ button.admin-cal__day.has-event:hover {
 }
 
 .admin-cal__day.is-today.has-event {
-  color: #fff;
+  color: var(--admin-ink);
 }
 
 .admin-cal__day.is-today.has-event::after {
-  background: #fff;
+  background: var(--admin-ink);
 }
 
 .admin-cal-modal {
@@ -2187,9 +2190,7 @@ button.admin-cal__day.has-event:hover {
   overflow: auto;
   padding: 0 0 1.2rem;
   border-radius: 22px;
-  background:
-    radial-gradient(circle at top right, rgba(59, 130, 246, 0.12), transparent 42%),
-    #fff;
+  background: #fff;
   border: 1px solid rgba(231, 237, 245, 0.95);
   box-shadow: 0 28px 70px rgba(15, 35, 70, 0.28);
 }
@@ -2218,17 +2219,17 @@ button.admin-cal__day.has-event:hover {
 
 .admin-cal-modal__kicker {
   margin: 0;
-  color: #3b82f6;
+  color: var(--admin-muted);
   font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .admin-cal-modal__head h2 {
   margin: 0.2rem 0 0.25rem;
   font-size: 1.28rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.03em;
   text-transform: capitalize;
   color: #10233f;
@@ -2238,7 +2239,7 @@ button.admin-cal__day.has-event:hover {
   margin: 0;
   color: var(--admin-muted);
   font-size: 0.88rem;
-  font-weight: 650;
+  font-weight: 500;
 }
 
 .admin-cal-modal__close {
@@ -2281,17 +2282,17 @@ button.admin-cal__day.has-event:hover {
 
 .admin-cal-modal__time strong {
   font-size: 0.95rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.02em;
-  color: #134070;
+  color: var(--admin-ink);
 }
 
 .admin-cal-modal__time span {
   color: var(--admin-muted);
   font-size: 0.72rem;
-  font-weight: 750;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .admin-cal-modal__body {
@@ -2309,7 +2310,7 @@ button.admin-cal__day.has-event:hover {
 
 .admin-cal-modal__row strong {
   font-size: 0.95rem;
-  font-weight: 780;
+  font-weight: 600;
 }
 
 .admin-cal-modal__body > p {
@@ -2332,13 +2333,13 @@ button.admin-cal__day.has-event:hover {
   border: 1px solid #e2eaf4;
   color: #4a5d74;
   font-size: 0.74rem;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .admin-cal-modal__body small {
   color: var(--admin-muted);
   font-size: 0.74rem;
-  font-weight: 650;
+  font-weight: 500;
 }
 
 .admin-cal-modal__foot {
@@ -2439,7 +2440,7 @@ button.admin-cal__day.has-event:hover {
 .admin-upcoming time {
   color: var(--admin-muted);
   font-size: 0.75rem;
-  font-weight: 650;
+  font-weight: 500;
 }
 
 .admin-table__sub {
@@ -2521,7 +2522,7 @@ button.admin-cal__day.has-event:hover {
   border: 1px solid #eef2f7;
   border-radius: 14px;
   box-shadow: var(--admin-shadow-sm);
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .admin-pkg-layout {
@@ -2586,10 +2587,10 @@ button.admin-cal__day.has-event:hover {
   min-height: 24px;
   padding: 0 0.55rem;
   border-radius: 999px;
-  background: #eef4ff;
-  color: #2563eb;
+  background: var(--admin-bg);
+  color: var(--admin-ink);
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .admin-pkg-kicker .is-hidden {
@@ -2616,7 +2617,7 @@ button.admin-cal__day.has-event:hover {
 .admin-pkg-card b,
 .admin-pkg-popular b {
   display: block;
-  color: #2563eb;
+  color: var(--admin-ink);
   font-size: 1.25rem;
   letter-spacing: -0.03em;
 }
@@ -2625,7 +2626,7 @@ button.admin-cal__day.has-event:hover {
 .admin-pkg-detail__price small {
   color: var(--admin-muted);
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .admin-pkg-popular ul {
@@ -2721,7 +2722,7 @@ button.admin-cal__day.has-event:hover {
 .admin-pkg-card small {
   color: var(--admin-muted);
   font-size: 0.76rem;
-  font-weight: 650;
+  font-weight: 500;
 }
 
 .admin-pkg-card b {
@@ -2772,7 +2773,7 @@ button.admin-cal__day.has-event:hover {
   background: #fff;
   color: var(--admin-ink);
   font-size: 0.82rem;
-  font-weight: 800;
+  font-weight: 600;
   cursor: pointer;
   box-shadow: 0 8px 20px rgba(16, 24, 40, 0.16);
 }
@@ -2812,7 +2813,7 @@ button.admin-cal__day.has-event:hover {
   align-items: flex-start;
   gap: 0.45rem;
   font-size: 0.88rem;
-  font-weight: 650;
+  font-weight: 500;
   color: #344054;
 }
 
@@ -2822,7 +2823,7 @@ button.admin-cal__day.has-event:hover {
   flex-shrink: 0;
   margin-top: 0.05rem;
   fill: none;
-  stroke: #3b82f6;
+  stroke: #0a2342;
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -2838,7 +2839,7 @@ button.admin-cal__day.has-event:hover {
   display: grid;
   gap: 0.35rem;
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 @media (max-width: 1100px) {
@@ -2871,7 +2872,7 @@ button.admin-cal__day.has-event:hover {
   border-radius: 12px;
   box-shadow: var(--admin-shadow-sm);
   color: var(--admin-ink);
-  font-weight: 650;
+  font-weight: 500;
 }
 
 .admin-gallery__bar > select {
@@ -2935,7 +2936,7 @@ button.admin-cal__day.has-event:hover {
   border: 0;
   background: transparent;
   min-height: 40px;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--admin-ink);
 }
 
@@ -2973,11 +2974,6 @@ button.admin-cal__day.has-event:hover {
   max-width: none;
   object-fit: cover;
   display: block;
-  transition: transform 0.25s ease;
-}
-
-.admin-gallery__shot:hover img {
-  transform: scale(1.03);
 }
 
 .admin-gallery__badge {
@@ -2989,7 +2985,7 @@ button.admin-cal__day.has-event:hover {
   background: rgba(15, 23, 42, 0.72);
   color: #fff;
   font-size: 0.7rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .admin-gallery__meta strong,
@@ -3028,7 +3024,7 @@ button.admin-cal__day.has-event:hover {
   display: grid;
   gap: 0.3rem;
   font-size: 0.75rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .admin-gallery__edit select {
@@ -3050,10 +3046,10 @@ button.admin-cal__day.has-event:hover {
   border: 0;
   border-radius: 999px;
   padding: 0.25rem 0.55rem;
-  background: #e8f1ff;
-  color: #1d4ed8;
+  background: var(--admin-bg);
+  color: var(--admin-ink);
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -3098,7 +3094,7 @@ button.admin-cal__day.has-event:hover {
   display: grid;
   gap: 0.3rem;
   font-size: 0.75rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #667085;
 }
 
@@ -3110,7 +3106,7 @@ button.admin-cal__day.has-event:hover {
   padding: 0 0.75rem;
   background: #fff;
   color: var(--admin-ink);
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .admin-flight-layout {
@@ -3134,16 +3130,16 @@ button.admin-cal__day.has-event:hover {
 }
 
 .admin-flight.is-on {
-  border-color: #bfdbfe;
-  box-shadow: 0 10px 24px rgba(59, 130, 246, 0.08);
+  border-color: var(--admin-line-strong);
+  box-shadow: inset 2px 0 0 var(--admin-accent);
 }
 
 .admin-flight__date {
   margin: 0 0 0.7rem;
   color: #98a2b3;
   font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
+  font-weight: 600;
+  letter-spacing: 0;
 }
 
 .admin-flight__route {
@@ -3177,13 +3173,13 @@ button.admin-cal__day.has-event:hover {
   gap: 0.2rem;
   color: #98a2b3;
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .admin-flight__line span {
   width: 100%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, #cbd5e1, transparent);
+  background: var(--admin-line-strong);
 }
 
 .admin-flight__pick {
@@ -3203,7 +3199,7 @@ button.admin-cal__day.has-event:hover {
   padding: 0 0.85rem;
   background: #111827;
   color: #fff;
-  font-weight: 700;
+  font-weight: 500;
   cursor: pointer;
 }
 
@@ -3214,7 +3210,7 @@ button.admin-cal__day.has-event:hover {
 .admin-flight-plan__pickup {
   margin: 0 0 0.25rem;
   font-size: 1.8rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.04em;
 }
 
@@ -3266,8 +3262,7 @@ button.admin-cal__day.has-event:hover {
   padding: 1rem 1.15rem;
   border: 1px solid var(--admin-line);
   border-radius: var(--admin-radius);
-  background:
-    linear-gradient(135deg, #f4f8ff 0%, #ffffff 52%, #f7fbff 100%);
+  background: var(--admin-card);
   box-shadow: var(--admin-shadow-sm);
 }
 
@@ -3282,9 +3277,9 @@ button.admin-cal__day.has-event:hover {
   display: grid;
   gap: 0.3rem;
   font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--admin-muted);
 }
 
@@ -3298,19 +3293,19 @@ button.admin-cal__day.has-event:hover {
   color: var(--admin-ink);
   font: inherit;
   font-size: 0.92rem;
-  font-weight: 650;
+  font-weight: 500;
 }
 
 .admin-xfer__hero-note {
   margin: 0;
   color: var(--admin-muted);
   font-size: 0.88rem;
-  font-weight: 650;
+  font-weight: 500;
   line-height: 1.45;
 }
 
 .admin-xfer__hero-note strong {
-  color: #134070;
+  color: var(--admin-ink);
 }
 
 .admin-xfer__tabs {
@@ -3335,7 +3330,7 @@ button.admin-cal__day.has-event:hover {
 
 .admin-xfer__tab strong {
   font-size: 0.86rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .admin-xfer__tab-x {
@@ -3353,12 +3348,12 @@ button.admin-cal__day.has-event:hover {
 .admin-xfer__tab.is-active {
   border-color: #b7d0f2;
   background: #edf4ff;
-  color: #134070;
+  color: var(--admin-ink);
 }
 
 .admin-xfer__tab.is-active .admin-xfer__tab-x {
   background: #d7e8ff;
-  color: #134070;
+  color: var(--admin-ink);
 }
 
 .admin-xfer__list {
@@ -3403,7 +3398,7 @@ button.admin-cal__day.has-event:hover {
   color: #10233f;
   font: inherit;
   font-size: 1.15rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.03em;
 }
 
@@ -3421,9 +3416,9 @@ button.admin-cal__day.has-event:hover {
   padding: 0.22rem 0.55rem;
   border-radius: 999px;
   background: #eef5ff;
-  color: #134070;
+  color: var(--admin-ink);
   font-size: 0.74rem;
-  font-weight: 750;
+  font-weight: 600;
 }
 
 .admin-xfer-card__chips .is-off {
@@ -3443,7 +3438,7 @@ button.admin-cal__day.has-event:hover {
   gap: 0.4rem;
   color: var(--admin-muted);
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .admin-xfer-card__capacity {
@@ -3460,9 +3455,9 @@ button.admin-cal__day.has-event:hover {
   border-radius: 16px;
   background: #f7fafd;
   font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--admin-muted);
 }
 
@@ -3490,7 +3485,7 @@ button.admin-cal__day.has-event:hover {
   color: var(--admin-ink);
   font: inherit;
   font-size: 0.95rem;
-  font-weight: 750;
+  font-weight: 600;
   text-transform: none;
   letter-spacing: normal;
 }
@@ -3498,7 +3493,7 @@ button.admin-cal__day.has-event:hover {
 .admin-xfer-card__capacity input:focus {
   outline: none;
   border-color: #9ec0ea;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  box-shadow: 0 0 0 3px rgba(36, 80, 138, 0.12);
 }
 
 .admin-xfer-card__sample {
@@ -3508,28 +3503,28 @@ button.admin-cal__day.has-event:hover {
   padding: 0.85rem 0.95rem;
   border-radius: 16px;
   border: 1px solid #d9ebe4;
-  background: linear-gradient(135deg, #f3fbf7 0%, #ffffff 70%);
+  background: #f4f7f5;
 }
 
 .admin-xfer-card__sample span {
   color: #0f766e;
   font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .admin-xfer-card__sample strong {
   color: #0b3d36;
   font-size: 1.05rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.02em;
 }
 
 .admin-xfer-card__sample small {
   color: var(--admin-muted);
   font-size: 0.78rem;
-  font-weight: 650;
+  font-weight: 500;
 }
 
 .admin-xfer-card__prices {
@@ -3548,8 +3543,8 @@ button.admin-cal__day.has-event:hover {
 }
 
 .admin-xfer-price--extra {
-  border-color: #dde8f8;
-  background: linear-gradient(180deg, #f5f9ff 0%, #f8fbff 100%);
+  border-color: var(--admin-line);
+  background: var(--admin-bg);
 }
 
 .admin-xfer-price__head {
@@ -3562,24 +3557,24 @@ button.admin-cal__day.has-event:hover {
 
 .admin-xfer-price__head p {
   margin: 0;
-  color: #2563eb;
+  color: var(--admin-ink);
   font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .admin-xfer-price__head span {
   color: var(--admin-muted);
   font-size: 0.78rem;
-  font-weight: 650;
+  font-weight: 500;
 }
 
 .admin-xfer-price label {
   display: grid;
   gap: 0.3rem;
   font-size: 0.78rem;
-  font-weight: 750;
+  font-weight: 600;
   color: #4a5d74;
 }
 
@@ -3596,7 +3591,7 @@ button.admin-cal__day.has-event:hover {
 .admin-xfer-price label b {
   color: #98a2b3;
   font-size: 0.86rem;
-  font-weight: 750;
+  font-weight: 600;
 }
 
 .admin-xfer-price input {
@@ -3608,7 +3603,7 @@ button.admin-cal__day.has-event:hover {
   color: var(--admin-ink);
   font: inherit;
   font-size: 0.95rem;
-  font-weight: 750;
+  font-weight: 600;
 }
 
 .admin-xfer-price input:focus {
@@ -3617,7 +3612,7 @@ button.admin-cal__day.has-event:hover {
 
 .admin-xfer-price label span:focus-within {
   border-color: #9ec0ea;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  box-shadow: 0 0 0 3px rgba(36, 80, 138, 0.12);
 }
 
 @media (max-width: 980px) {
@@ -3652,8 +3647,7 @@ button.admin-cal__day.has-event:hover {
   padding: 1.25rem 1.35rem;
   border-radius: calc(var(--admin-radius) + 2px);
   border: 1px solid var(--admin-line);
-  background:
-    linear-gradient(135deg, #f4f8ff 0%, #ffffff 48%, #f7fbff 100%);
+  background: var(--admin-card);
   box-shadow: var(--admin-shadow-sm);
 }
 
@@ -3667,15 +3661,15 @@ button.admin-cal__day.has-event:hover {
   margin: 0;
   color: var(--admin-blue);
   font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .admin-pay__hero-copy h2 {
   margin: 0;
   font-size: 1.35rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.03em;
 }
 
@@ -3700,9 +3694,9 @@ button.admin-cal__day.has-event:hover {
 .admin-pay__rate-label {
   color: var(--admin-muted);
   font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .admin-pay__rate-row {
@@ -3718,13 +3712,13 @@ button.admin-cal__day.has-event:hover {
 
 .admin-pay__rate-row:focus-within {
   border-color: var(--admin-blue);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  box-shadow: 0 0 0 3px rgba(36, 80, 138, 0.12);
 }
 
 .admin-pay__rate-prefix {
   color: var(--admin-muted);
   font-size: 0.95rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .admin-pay__rate-row input {
@@ -3734,7 +3728,7 @@ button.admin-cal__day.has-event:hover {
   background: transparent;
   color: var(--admin-ink, #0f1c2e);
   font-size: 1.55rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.04em;
   outline: none;
   padding: 0.35rem 0.2rem;
@@ -3760,15 +3754,15 @@ button.admin-cal__day.has-event:hover {
   gap: 0.35rem;
   padding: 0.35rem 0.65rem;
   border-radius: 999px;
-  background: #eef4ff;
-  color: #1e3a5f;
+  background: var(--admin-bg);
+  color: var(--admin-ink);
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .admin-pay__rate-preview b {
   color: var(--admin-blue);
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .admin-pay__grid {
@@ -3806,14 +3800,14 @@ button.admin-cal__day.has-event:hover {
 .admin-pay__card-head h2 {
   margin: 0;
   font-size: 0.98rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.02em;
 }
 
 .admin-pay__card-head > span:not(.admin-pill) {
   color: var(--admin-muted);
   font-size: 0.78rem;
-  font-weight: 650;
+  font-weight: 500;
 }
 
 .admin-pay__methods {
@@ -3873,22 +3867,22 @@ button.admin-cal__day.has-event:hover {
 .admin-pay__facts dt {
   color: var(--admin-muted);
   font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .admin-pay__facts dd {
   margin: 0;
   font-size: 0.88rem;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
 
 .admin-pay__facts code {
   font-size: 0.78rem;
-  font-weight: 650;
+  font-weight: 500;
 }
 
 .admin-pay__history {
@@ -3911,7 +3905,7 @@ button.admin-cal__day.has-event:hover {
 .admin-pay__history-head h2 {
   margin: 0 0 0.2rem;
   font-size: 1.05rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.02em;
 }
 
@@ -3949,14 +3943,15 @@ button.admin-cal__day.has-event:hover {
 .admin-pay__table th {
   color: var(--admin-muted);
   font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .admin-pay__table td strong {
   display: block;
   font-size: 0.88rem;
+  white-space: nowrap;
 }
 
 .admin-pay__table td small {
@@ -4007,7 +4002,7 @@ button.admin-cal__day.has-event:hover {
 .admin-pay__modal-card header h2 {
   margin: 0.15rem 0 0.35rem;
   font-size: 1.2rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.03em;
 }
 
@@ -4040,7 +4035,7 @@ button.admin-cal__day.has-event:hover {
   border-radius: 12px;
   font-size: 0.86rem;
   line-height: 1.45;
-  font-weight: 650;
+  font-weight: 500;
 }
 
 .admin-pay__modal-warn {
