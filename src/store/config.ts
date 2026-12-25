@@ -64,6 +64,14 @@ export type SitePageCopy = {
   aboutVision: string;
 };
 
+/** Admin WhatsApp templates. Placeholders: {name} {id} {route} {date} {detail} {price} {pickupTime} {paymentLink} */
+export type SiteMessages = {
+  /** Sent for unpaid / payment follow-up. */
+  whatsappReminder: string;
+  /** Sent when sharing a confirmed pickup time. */
+  whatsappPickup: string;
+};
+
 export type AppConfig = {
   vehicles: ManagedVehicle[];
   /** Explicit prices per vehicle and zone. The public form uses these numbers. */
@@ -78,6 +86,7 @@ export type AppConfig = {
   contact: SiteContact;
   bank: SiteBank;
   page: SitePageCopy;
+  messages: SiteMessages;
   azul: AzulConfig;
   /** Dominican pesos per 1 USD for Cardnet charges (editable in Admin → Pagos). */
   usdDopRate: number;
@@ -104,6 +113,36 @@ export function defaultPageCopy(): SitePageCopy {
     servicesLead: "",
     aboutMission: "",
     aboutVision: "",
+  };
+}
+
+export function defaultMessages(): SiteMessages {
+  return {
+    whatsappReminder: [
+      "Hola {name},",
+      "",
+      "Te recordamos tu reserva {id}.",
+      "Ruta: {route}",
+      "Fecha: {date}",
+      "Detalle: {detail}",
+      "Monto: {price}",
+      "",
+      "Puedes continuar con el pago aquí:",
+      "{paymentLink}",
+      "",
+      "Gracias,",
+      "Ersunny Travel",
+    ].join("\n"),
+    whatsappPickup: [
+      "Hola {name},",
+      "",
+      "Tu pickup para la reserva {id} es a las {pickupTime}.",
+      "Ruta: {route}",
+      "Fecha: {date}",
+      "",
+      "¡Te esperamos!",
+      "Ersunny Travel",
+    ].join("\n"),
   };
 }
 
@@ -139,6 +178,7 @@ export function defaultConfig(): AppConfig {
     contact: { ...defaultContact, location: "Punta Cana, República Dominicana" },
     bank: { ...defaultBank },
     page: defaultPageCopy(),
+    messages: defaultMessages(),
     azul: defaultAzulConfig(),
     usdDopRate: DEFAULT_USD_DOP_RATE,
   };
@@ -287,6 +327,7 @@ export function getConfig(): AppConfig {
       contact: { ...base.contact, ...parsed.contact },
       bank: { ...base.bank, ...parsed.bank },
       page: { ...base.page, ...parsed.page },
+      messages: { ...base.messages, ...(parsed.messages ?? {}) },
       azul: { ...base.azul, ...parsed.azul },
       usdDopRate:
         parseUsdDopRate(parsed.usdDopRate) ?? base.usdDopRate,

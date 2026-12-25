@@ -7,14 +7,14 @@ export function SitePanel({
   config: AppConfig;
   onChange: (patch: Partial<AppConfig>) => void;
 }) {
-  const { contact, page } = config;
+  const { contact, page, messages } = config;
 
   return (
     <section className="admin-panel">
       <header className="admin-panel__head">
         <div>
           <h1>Información del sitio</h1>
-          <p>Contacto y textos opcionales del home / nosotros.</p>
+          <p>Contacto, recordatorios de WhatsApp y textos opcionales.</p>
         </div>
       </header>
 
@@ -69,6 +69,47 @@ export function SitePanel({
               />
             </label>
           </div>
+        </div>
+      </div>
+
+      <div className="admin-block">
+        <h2>Recordatorios WhatsApp</h2>
+        <p className="admin-lead">
+          Mensajes que se abren desde el botón WhatsApp en Reservas. Usa
+          variables: {"{name}"}, {"{id}"}, {"{route}"}, {"{date}"}, {"{detail}"},{" "}
+          {"{price}"}, {"{pickupTime}"}, {"{paymentLink}"}.
+        </p>
+        <div className="admin-edit-card admin-edit-card--wide">
+          <label>
+            Recordatorio de pago (pendiente)
+            <textarea
+              rows={10}
+              value={messages.whatsappReminder}
+              onChange={(e) =>
+                onChange({
+                  messages: {
+                    ...messages,
+                    whatsappReminder: e.target.value,
+                  },
+                })
+              }
+            />
+          </label>
+          <label>
+            Recordatorio de pickup (pagada / con hora)
+            <textarea
+              rows={8}
+              value={messages.whatsappPickup}
+              onChange={(e) =>
+                onChange({
+                  messages: {
+                    ...messages,
+                    whatsappPickup: e.target.value,
+                  },
+                })
+              }
+            />
+          </label>
         </div>
       </div>
 

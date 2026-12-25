@@ -16,7 +16,6 @@ const HERO_IMG = asset("hero-cover.webp");
 const HERO_IMG_MOBILE = asset("hero-cover-mobile.webp");
 const HERO_IMG_FALLBACK = asset("hero-cover.jpg");
 const HERO_IMG_MOBILE_FALLBACK = asset("hero-cover-mobile.jpg");
-const BEACH_IMG = asset("hero-cover.webp");
 const TRANSFER_IMG = asset("transfer-van.webp");
 const TRANSFER_IMG_FALLBACK = asset("transfer-van.jpg");
 const EXCURSION_IMG =
@@ -335,7 +334,10 @@ export default function App() {
           </div>
           <div className="hero-new__overlay" aria-hidden />
           <div className="hero-new__content">
-            <p className="hero-new__eyebrow">{heroEyebrow}</p>
+            <p className="hero-new__eyebrow">
+              <span className="route-code">PUJ</span>
+              {heroEyebrow}
+            </p>
             <h1 className="hero-new__title">{heroTitle}</h1>
             <p className="hero-new__sub">{heroLead}</p>
             <div className="hero-new__actions">
@@ -516,9 +518,6 @@ export default function App() {
         </section>
 
         <section className="quote-band" id="cotizar">
-          <div className="quote-band__media" aria-hidden>
-            <img src={media.image("quoteBand", BEACH_IMG, 1600)} alt="" width={1280} height={720} loading="lazy" decoding="async" />
-          </div>
           <div className="quote-band__inner container">
             <div className="quote-band__copy">
               <p className="section__eyebrow section__eyebrow--light">

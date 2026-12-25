@@ -32,7 +32,6 @@ export const MEDIA_SLOTS: MediaSlotDef[] = [
   { id: "heroMobile", kind: "image", width: 1080, fit: "limit" },
   { id: "serviceTransfer", kind: "image", width: 1200, fit: "limit" },
   { id: "serviceExcursions", kind: "image", width: 1200, fit: "limit" },
-  { id: "quoteBand", kind: "image", width: 1600, fit: "limit" },
   { id: "contactHero", kind: "image", width: 1600, fit: "limit" },
   { id: "review-0", kind: "image", width: 240, height: 240, fit: "fill" },
   { id: "review-1", kind: "image", width: 240, height: 240, fit: "fill" },

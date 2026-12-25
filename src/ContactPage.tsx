@@ -162,7 +162,7 @@ export function ContactPage() {
               <p>{t("contact.lead")}</p>
               <div className="contact-hero__actions">
                 <a
-                  className="btn-wa"
+                  className="btn-yellow"
                   href={`https://wa.me/${contact.whatsappDigits}`}
                   target="_blank"
                   rel="noreferrer"

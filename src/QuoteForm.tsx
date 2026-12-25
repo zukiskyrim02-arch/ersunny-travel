@@ -385,6 +385,13 @@ export function QuoteForm({ onBooked }: QuoteFormProps) {
             })}
           </strong>
           <small>
+            <span className="route-code route-code--quiet">
+              {isRoundTrip
+                ? `PUJ ⇄ ${quoted.zone}`
+                : transferType === "Hotel → Airport"
+                  ? `${quoted.zone} → PUJ`
+                  : `PUJ → ${quoted.zone}`}
+            </span>
             {quoted.vehicle.name}
             {quoted.pax > 4
               ? ` · +${quoted.pax - 4}×US$5${isRoundTrip ? "×2" : ""}`
@@ -402,9 +409,6 @@ export function QuoteForm({ onBooked }: QuoteFormProps) {
         type="submit"
         disabled={submitting}
       >
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-          <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.2L4 17.2V4h16v12z" />
-        </svg>
         {submitting ? t("quote.sending") : t("quote.submit")}
       </button>
     </form>

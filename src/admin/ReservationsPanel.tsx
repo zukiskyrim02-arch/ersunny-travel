@@ -11,9 +11,10 @@ import { sendPickupTimesToCustomer } from "../notifyBooking";
 import { sendServiceSurvey } from "../reviews";
 import { formatDisplayDate, formatDisplayTime } from "../../shared/datetime";
 import { reviewsEnabled } from "../../shared/features";
-import { useReservations } from "../store/hooks";
+import { useAppConfig, useReservations } from "../store/hooks";
 import { AdminPager } from "./AdminPager";
 import { usePagination } from "./pagination";
+import { buildWhatsAppReminder } from "./whatsappReminder";
 
 
 
@@ -73,6 +74,7 @@ export function ReservationsPanel({
   onQuery?: (value: string) => void;
 } = {}) {
   const items = useReservations();
+  const { messages } = useAppConfig();
   const [filter, setFilter] = useState<"all" | ReservationStatus>("all");
   const [kind, setKind] = useState<"all" | "transfer" | "excursion">("all");
   const [localQuery, setLocalQuery] = useState("");
@@ -402,9 +404,7 @@ export function ReservationsPanel({
                           <a
                             className="btn btn--primary"
                             href={`https://wa.me/${wa}?text=${encodeURIComponent(
-                              r.pickupTime
-                                ? `Hola ${r.name}, tu pickup para ${r.id} es a las ${formatDisplayTime(r.pickupTime)}.`
-                                : `Hola ${r.name}, sobre tu reserva ${r.id}:`,
+                              buildWhatsAppReminder(r, messages),
                             )}`}
                             target="_blank"
                             rel="noreferrer"

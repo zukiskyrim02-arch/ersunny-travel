@@ -229,7 +229,8 @@ export function PaymentPage() {
                 <p className="payment-lookup__hint">
                   {t("pay.noReservation")}{" "}
                   <a href="/#cotizar">{t("pay.bookTransport")}</a>{" "}
-                  <a href="/excursions">{t("pay.bookExcursion")}</a>.
+                  {t("pay.or")}{" "}
+                  <a href="/excursions">{t("pay.bookExcursion")}</a>
                 </p>
               </form>
             </div>

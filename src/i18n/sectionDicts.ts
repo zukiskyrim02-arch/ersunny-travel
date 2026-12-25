@@ -28,7 +28,7 @@ const en: Dict = {
   "services.excursions4": "Buggies, Santo Domingo and more...",
   "services.viewExcursions": "View Excursions →",
 
-  "section.priceFrom": "From US$ {price}",
+  "section.priceFrom": "From US${price}",
   "section.priceOnRequest": "Price on request",
   "section.viewDetails": "View details",
 
@@ -327,7 +327,7 @@ const es: Dict = {
   "services.excursions4": "Buggies, Santo Domingo y más...",
   "services.viewExcursions": "Ver excursiones →",
 
-  "section.priceFrom": "Desde US$ {price}",
+  "section.priceFrom": "Desde US${price}",
   "section.priceOnRequest": "Precio a consultar",
   "section.viewDetails": "Ver detalles",
 
@@ -629,7 +629,7 @@ const fr: Dict = {
   "services.excursions4": "Buggies, Saint-Domingue et plus...",
   "services.viewExcursions": "Voir les excursions →",
 
-  "section.priceFrom": "À partir de US$ {price}",
+  "section.priceFrom": "À partir de US${price}",
   "section.priceOnRequest": "Prix sur demande",
   "section.viewDetails": "Voir les détails",
 
@@ -889,7 +889,7 @@ const de: Dict = {
   "services.excursions4": "Buggies, Santo Domingo und mehr...",
   "services.viewExcursions": "Ausflüge ansehen →",
 
-  "section.priceFrom": "Ab US$ {price}",
+  "section.priceFrom": "Ab US${price}",
   "section.priceOnRequest": "Preis auf Anfrage",
   "section.viewDetails": "Details ansehen",
 
@@ -1146,7 +1146,7 @@ const zh: Dict = {
   "services.excursions4": "沙滩车、圣多明各等更多…",
   "services.viewExcursions": "查看短途游 →",
 
-  "section.priceFrom": "US$ {price} 起",
+  "section.priceFrom": "US${price} 起",
   "section.priceOnRequest": "价格面议",
   "section.viewDetails": "查看详情",
 
@@ -1393,7 +1393,7 @@ const ru: Dict = {
   "services.excursions4": "Багги, Санто-Доминго и многое другое...",
   "services.viewExcursions": "Смотреть экскурсии →",
 
-  "section.priceFrom": "От US$ {price}",
+  "section.priceFrom": "От US${price}",
   "section.priceOnRequest": "Цена по запросу",
   "section.viewDetails": "Подробнее",
 
